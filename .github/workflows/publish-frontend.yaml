@@ -1,0 +1,48 @@
+name: Build and publish frontend image
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'app/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/publish-frontend.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/test.yaml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-pausehole-frontend
+      cancel-in-progress: false
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Log in to registry
+        uses: docker/login-action@v3
+        with:
+          registry: registry.ammonroberts.com
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Build and push frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          target: app-runtime
+          push: true
+          tags: |
+            registry.ammonroberts.com/pausehole:latest
+            registry.ammonroberts.com/pausehole:sha-${{ github.sha }}

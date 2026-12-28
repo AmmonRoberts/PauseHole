@@ -38,6 +38,12 @@ dotnet run
 
 Run the API unit tests with `dotnet test API.Tests` from the repository root. For the frontend tests, install Node.js 20.19.x or 22.12+ and ensure `node` is on your PATH; Vitest uses Node to run its workers. From the `app` directory, run `bun install --frozen-lockfile` and `bun run test`. Bun remains the package manager; npm installation is not needed. The tests mock external HTTP calls and do not require a running Pi-hole or Aspire.
 
+## GitHub Actions
+
+The test workflow runs both suites on branch pushes and pull requests. On pushes to `master`, the backend publishes for changes under `API/`, and the frontend publishes for changes under `app/`. Changes to the shared root `Dockerfile` or `.dockerignore` trigger both publishes; changes to a publish workflow trigger that workflow. Test-only changes outside those directories do not trigger a publish. Either workflow can also be run manually on `master`. Each publish runs both test suites first.
+
+Configure the repository secrets `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` for `registry.ammonroberts.com`. The images are `pausehole-backend` and `pausehole`, each tagged `latest` and `sha-<commit SHA>`.
+
 <!--
 ### Backend
 
