@@ -17,11 +17,13 @@ I use a ReactJS frontend for this project. It has a very simple (and probably a 
 
 ## .NET Aspire
 
-This project uses .NET Aspire, which makes running the app very simple. Before running the project, you'll need to set up your configuration for both the frontend and backend.
+This project uses .NET Aspire, which makes running the app very simple. Install [.NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) and [Bun](https://bun.sh/) (the container builds use Bun 1.3.2), and ensure Bun is on your PATH. Before running the project, you'll need to set up your configuration for both the frontend and backend.
 
 For frontend setup, see the [app README](./app/README.md).
 
 For backend setup, see the [API README](./API/README.md).
+
+A solution build installs frontend dependencies from `app/bun.lock` with Bun and builds the frontend. Aspire also runs a frozen Bun install before starting the frontend; neither path uses npm.
 
 Once you have the back- and frontend set up, to build and run them together using .NET Aspire, select PauseHole.AppHost as your startup project in Visual Studio, or execute the following commands in the CLI:
 
@@ -31,6 +33,16 @@ cd PauseHole.AppHost
 dotnet build
 dotnet run
 ```
+
+## Tests
+
+Run the API unit tests with `dotnet test API.Tests` from the repository root. For the frontend tests, install Node.js 20.19.x or 22.12+ and ensure `node` is on your PATH; Vitest uses Node to run its workers. From the `app` directory, run `bun install --frozen-lockfile` and `bun run test`. Bun remains the package manager; npm installation is not needed. The tests mock external HTTP calls and do not require a running Pi-hole or Aspire.
+
+## GitHub Actions
+
+The test workflow runs both suites on branch pushes and pull requests. On pushes to `master`, the backend publishes for changes under `API/`, and the frontend publishes for changes under `app/`. Changes to the shared root `Dockerfile` or `.dockerignore` trigger both publishes; changes to a publish workflow trigger that workflow. Test-only changes outside those directories do not trigger a publish. Either workflow can also be run manually on `master`. Each publish runs both test suites first.
+
+Configure the repository secrets `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` for `registry.ammonroberts.com`. The images are `pausehole-backend` and `pausehole`, each tagged `latest` and `sha-<commit SHA>`.
 
 <!--
 ### Backend

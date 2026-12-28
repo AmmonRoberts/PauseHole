@@ -5,6 +5,7 @@
     <File Path="Dockerfile" />
     <File Path="README.md" />
   </Folder>
+  <Project Path="API.Tests/API.Tests.csproj" />
   <Project Path="API/API.csproj" />
   <Project Path="app/app.esproj">
     <Build />

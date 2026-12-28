@@ -1,0 +1,48 @@
+name: Build and publish backend image
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'API/**'
+      - 'Dockerfile'
+      - '.dockerignore'
+      - '.github/workflows/publish-backend.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/master'
+    uses: ./.github/workflows/test.yaml
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    concurrency:
+      group: publish-pausehole-backend
+      cancel-in-progress: false
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Log in to registry
+        uses: docker/login-action@v3
+        with:
+          registry: registry.ammonroberts.com
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      - name: Build and push backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          target: backend-runtime
+          push: true
+          tags: |
+            registry.ammonroberts.com/pausehole-backend:latest
+            registry.ammonroberts.com/pausehole-backend:sha-${{ github.sha }}

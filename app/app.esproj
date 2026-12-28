@@ -1,9 +1,13 @@
 <Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.1184077">
 	<PropertyGroup>
-		<StartupCommand>bun run</StartupCommand>
-		<!-- Allows the build (or compile) script located on package.json to run on Build -->
-		<ShouldRunBuildScript>false</ShouldRunBuildScript>
-		<!-- Folder where production build objects will be placed -->
-		<BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
+		<ShouldRunNpmInstall>false</ShouldRunNpmInstall>
+		<ShouldRunBuildScript>true</ShouldRunBuildScript>
+		<StartupCommand>bun run start</StartupCommand>
+		<BuildCommand>bun run build</BuildCommand>
+		<BuildOutputFolder>$(MSBuildProjectDirectory)\build</BuildOutputFolder>
 	</PropertyGroup>
+
+	<Target Name="BunInstall" BeforeTargets="CoreCompile;_RunNpmCommandForPublishAssets" Condition="'$(DesignTimeBuild)' != 'true'">
+		<Exec Command="bun install --frozen-lockfile" WorkingDirectory="$(MSBuildProjectDirectory)" />
+	</Target>
 </Project>
