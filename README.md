@@ -17,11 +17,13 @@ I use a ReactJS frontend for this project. It has a very simple (and probably a 
 
 ## .NET Aspire
 
-This project uses .NET Aspire, which makes running the app very simple. Before running the project, you'll need to set up your configuration for both the frontend and backend.
+This project uses .NET Aspire, which makes running the app very simple. Install [.NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) and [Bun](https://bun.sh/) (the container builds use Bun 1.3.2), and ensure Bun is on your PATH. Before running the project, you'll need to set up your configuration for both the frontend and backend.
 
 For frontend setup, see the [app README](./app/README.md).
 
 For backend setup, see the [API README](./API/README.md).
+
+A solution build installs frontend dependencies from `app/bun.lock` with Bun and builds the frontend. Aspire also runs a frozen Bun install before starting the frontend; neither path uses npm.
 
 Once you have the back- and frontend set up, to build and run them together using .NET Aspire, select PauseHole.AppHost as your startup project in Visual Studio, or execute the following commands in the CLI:
 

@@ -13,7 +13,7 @@ builder.Services.Configure<PiHoleSettings>(builder.Configuration.GetSection("PiH
 builder.Services.AddHttpClient("pausehole-backend")
 	.AddResilienceHandler("my-pipeline", builder =>
 	{
-		// Refer to https://www.pollydocs.org/strategies/retry.html#defaults for retry defaults
+		// Refer to https://www.pollydocs.org/strategies/retry.html#defaults for retry defaults.
 		builder.AddRetry(new HttpRetryStrategyOptions
 		{
 			MaxRetryAttempts = 1,
@@ -21,7 +21,7 @@ builder.Services.AddHttpClient("pausehole-backend")
 			BackoffType = DelayBackoffType.Constant
 		});
 
-		// Refer to https://www.pollydocs.org/strategies/timeout.html#defaults for timeout defaults
+		// Refer to https://www.pollydocs.org/strategies/timeout.html#defaults for timeout defaults.
 		builder.AddTimeout(TimeSpan.FromSeconds(2));
 	});
 

@@ -6,6 +6,10 @@ export default defineConfig(() => {
 		build: {
 			outDir: 'build',
 		},
+		server: {
+			port: process.env.PORT ? Number(process.env.PORT) : undefined,
+			strictPort: Boolean(process.env.PORT),
+		},
 		plugins: [react()],
 	};
 });

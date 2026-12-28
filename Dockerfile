@@ -26,7 +26,7 @@ ENTRYPOINT ["dotnet", "API.dll"]
 
 
 # App
-FROM node:lts AS app-build
+FROM oven/bun:1.3.2 AS app-build
 
 WORKDIR /app
 
@@ -34,9 +34,7 @@ COPY ./app ./frontend
 
 WORKDIR /app/frontend
 
-RUN npm install -g bun
-
-RUN bun install
+RUN bun install --frozen-lockfile
 
 RUN bun run build
 
