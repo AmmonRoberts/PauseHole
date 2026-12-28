@@ -34,6 +34,10 @@ dotnet build
 dotnet run
 ```
 
+## Tests
+
+Run the API unit tests with `dotnet test API.Tests` from the repository root. For the frontend tests, install Node.js 20.19.x or 22.12+ and ensure `node` is on your PATH; Vitest uses Node to run its workers. From the `app` directory, run `bun install --frozen-lockfile` and `bun run test`. Bun remains the package manager; npm installation is not needed. The tests mock external HTTP calls and do not require a running Pi-hole or Aspire.
+
 <!--
 ### Backend
 

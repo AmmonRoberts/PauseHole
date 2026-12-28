@@ -24,7 +24,8 @@
 	"scripts": {
 		"start": "vite",
 		"build": "vite build",
-		"serve": "vite preview"
+		"serve": "vite preview",
+		"test": "vitest run"
 	},
 	"eslintConfig": {
 		"extends": [
@@ -43,5 +44,9 @@
 			"last 1 firefox version",
 			"last 1 safari version"
 		]
+	},
+	"devDependencies": {
+		"jsdom": "^26.1.0",
+		"vitest": "^3.2.4"
 	}
 }
