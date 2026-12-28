@@ -40,7 +40,7 @@ Run the API unit tests with `dotnet test API.Tests` from the repository root. Fo
 
 ## GitHub Actions
 
-The test workflow runs both suites on branch pushes and pull requests. On pushes to `master`, the backend publishes for changes under `API/`, and the frontend publishes for changes under `app/`. Changes to the shared root `Dockerfile` or `.dockerignore` trigger both publishes; changes to a publish workflow trigger that workflow. Test-only changes outside those directories do not trigger a publish. Either workflow can also be run manually on `master`. Each publish runs both test suites first.
+The commit/PR test workflow runs both suites on branch pushes and pull requests. The separate backend and frontend publish workflows each run both test suites before building and publishing an image. On pushes to `main`, backend changes under `API/` trigger the backend workflow, and frontend changes under `app/` trigger the frontend workflow. Changes to the shared root `Dockerfile` or `.dockerignore` trigger both publishes; changes to a publish workflow trigger that workflow. Test-only changes outside those directories do not trigger a publish. Either publish workflow can also be run manually by selecting `main`; other branches are not published.
 
 Configure the repository secrets `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` for `registry.ammonroberts.com`. The images are `pausehole-backend` and `pausehole`, each tagged `latest` and `sha-<commit SHA>`.
 
